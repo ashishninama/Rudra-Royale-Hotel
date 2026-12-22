@@ -1,0 +1,1132 @@
+import type {
+  AmenityItem,
+  DiningHighlight,
+  GalleryCategory,
+  GalleryItem,
+  GuestTestimonial,
+  HotelImageSlot,
+  MealTiming,
+  NearbyLandmark,
+  RatingSource,
+  RoomCategory,
+  SocialLink,
+} from '../types/hotel';
+
+export const HOTEL_INFO = {
+  name: 'Rudra Royale Hotel',
+  shortName: 'RUDRA ROYALE',
+  subName: 'HOTEL',
+  category: '3-Star Hotel',
+  tagline: 'Rudra Royale Hotel – Comfort Meets Hospitality.',
+  city: 'Ahmedabad',
+  state: 'Gujarat',
+  phoneDisplay: '+91 79901 13906',
+  phoneHref: 'tel:+917990113906',
+  whatsappNumber: '917990113906',
+  addressLines: [
+    '2nd Floor, Florance, Ashram Road,',
+    'Above Sharma Hyundai Showroom,',
+    'Shreyas Colony, Navrangpura,',
+    'Ahmedabad, Gujarat – 380009',
+  ],
+  fullAddress:
+    'Rudra Royale Hotel, 2nd Floor, Florance, Ashram Road, Above Sharma Hyundai Showroom, Shreyas Colony, Navrangpura, Ahmedabad, Gujarat 380009',
+  mapEmbedUrl:
+    'https://maps.google.com/maps?q=Florance+Building,+Ashram+Road,+Above+Sharma+Hyundai+Showroom,+Navrangpura,+Ahmedabad,+Gujarat+380009&t=&z=16&ie=UTF8&iwloc=&output=embed',
+  directionsUrl:
+    'https://www.google.com/maps/search/?api=1&query=Rudra+Royale+Hotel+Florance+Ashram+Road+Above+Sharma+Hyundai+Showroom+Navrangpura+Ahmedabad+380009',
+  aboutParagraph:
+    'Located on Ashram Road in Ahmedabad, Rudra Royale Hotel offers a convenient stay for business and leisure travellers. With comfortable accommodation, in-room dining and essential modern amenities, the hotel provides a welcoming base for exploring the city.',
+  aboutHighlights: [
+    'Convenient Ashram Road Location',
+    'Comfortable AC Rooms',
+    'Vegetarian Dining',
+    'Complimentary Wi-Fi',
+    'Parking Facility',
+    'Room Service',
+  ],
+  footerDescription:
+    'A welcoming 3-star hotel on Ashram Road, Navrangpura, Ahmedabad offering comfortable AC accommodation, pure vegetarian dining, and thoughtful hospitality for business and leisure stays.',
+};
+
+export const CORE_PHOTOS: Record<'hero' | 'aboutMain' | 'aboutInset' | 'exterior', HotelImageSlot> = {
+  hero: {
+    id: 'hero',
+    src: '/images/hero.jpg',
+    alt: 'Spacious guest suite interior with warm cove lighting and tufted headboard at Rudra Royale Hotel, Ahmedabad',
+    label: 'Guest Suite Interior',
+    recommendedRatio: '16:9 · 1024×587',
+  },
+  aboutMain: {
+    id: 'about-main',
+    src: '/images/gallery-reception-lounge.jpg',
+    alt: 'Welcoming waiting lounge with brown sofas, pendant lighting, marble floors, and reception desk at Rudra Royale Hotel, Ashram Road',
+    label: 'Reception Lounge & Lobby',
+    recommendedRatio: '4:3 · 600×434',
+  },
+  aboutInset: {
+    id: 'about-inset',
+    src: '/images/about-main.jpg',
+    alt: 'Signature guest room interior with dark walnut panelling and tufted headboard at Rudra Royale Hotel',
+    label: 'Signature Guest Room',
+    recommendedRatio: '3:2 · 1024×681',
+  },
+  exterior: {
+    id: 'gallery-exterior-1',
+    src: '/images/gallery-exterior-1.jpg',
+    alt: 'Exterior facade of Rudra Royale Hotel located above Sharma Hyundai Showroom, Ashram Road, Ahmedabad',
+    label: 'Building Exterior Facade',
+    recommendedRatio: '3:2 · 1024×681',
+  },
+};
+
+export const ROOM_CATEGORIES: RoomCategory[] = [
+  {
+    id: 'silver',
+    number: '01',
+    name: 'Silver AC Room',
+    tagline: 'Thoughtfully appointed comfort for solo and business travellers.',
+    size: 'Approx. 100 sq. ft.',
+    bed: 'Queen Bed',
+    highlights: ['Queen Bed', 'Attached Bathroom', 'Air Conditioning', 'Room Service'],
+    description:
+      'Designed as a restful, well-organized city retreat, the Silver AC Room offers essential comfort with reliable air conditioning, an attached bathroom, and attentive room service right in the heart of Navrangpura.',
+    image: {
+      id: 'room-silver',
+      src: '/images/room-silver.jpg',
+      alt: 'Silver AC Room with Queen Bed at Rudra Royale Hotel Ahmedabad',
+      label: 'Silver AC Room',
+      recommendedRatio: '4:3 · 1200×900',
+    },
+    secondaryImages: [
+      {
+        id: 'room-silver-tv',
+        src: '/images/room-silver-tv.jpg',
+        alt: 'Wall-mounted television and wood console panel in Silver AC Room at Rudra Royale Hotel',
+        label: 'TV & Console View',
+        recommendedRatio: '3:2 · 1024×682',
+      },
+      {
+        id: 'room-silver-window',
+        src: '/images/room-silver-window.jpg',
+        alt: 'Alternate angle with split AC and window in Silver AC Room at Rudra Royale Hotel',
+        label: 'Room Angle & Window',
+        recommendedRatio: '3:2 · 1024×686',
+      },
+      {
+        id: 'gallery-bathroom-2',
+        src: '/images/gallery-bathroom-2.jpg',
+        alt: 'Attached bathroom vanity and storage cabinet at Rudra Royale Hotel',
+        label: 'Attached Bathroom',
+        recommendedRatio: '3:2 · 1024×682',
+      },
+    ],
+    nightlyRate: 2600,
+    rateNote: '₹2,600 per room per night.',
+  },
+  {
+    id: 'gold',
+    number: '02',
+    name: 'Gold AC Room',
+    tagline: 'Balanced space and inviting warmth for couples and short stays.',
+    size: 'Approx. 120 sq. ft.',
+    bed: 'Double Bed',
+    highlights: ['Double Bed', 'Attached Bathroom', 'Air Conditioning', 'Comfortable Accommodation'],
+    description:
+      'Stepping up in floor space, the Gold AC Room provides comfortable accommodation with a double bed, cool climate control, and an attached bathroom — well suited for guests visiting Ahmedabad for work or family occasions.',
+    image: {
+      id: 'room-gold',
+      src: '/images/room-gold.jpg',
+      alt: 'Gold AC Room with Double Bed at Rudra Royale Hotel Ahmedabad',
+      label: 'Gold AC Room',
+      recommendedRatio: '4:3 · 1200×900',
+    },
+    secondaryImages: [
+      {
+        id: 'room-gold-angle',
+        src: '/images/room-gold-angle.jpg',
+        alt: 'Gold AC Room interior angle showing backlit gold headboard, AC, and entrance vestibule',
+        label: 'Headboard & Entry View',
+        recommendedRatio: '3:2 · 1024×681',
+      },
+      {
+        id: 'room-gold-curtains',
+        src: '/images/about-inset.jpg',
+        alt: 'Gold AC Room with drawn golden drapes, bedside chair, and tea kettle',
+        label: 'Seating & Drapes',
+        recommendedRatio: '3:2 · 1024×688',
+      },
+      {
+        id: 'gallery-bathroom-3',
+        src: '/images/gallery-bathroom-3.jpg',
+        alt: 'Clean attached bathroom with square basin, mirror, and fresh towels at Rudra Royale Hotel',
+        label: 'Attached Bathroom',
+        recommendedRatio: '4:3 · 1024×725',
+      },
+    ],
+    nightlyRate: 2600,
+    rateNote: '₹2,600 per room per night.',
+  },
+  {
+    id: 'platinum',
+    number: '03',
+    name: 'Platinum AC Room',
+    tagline: 'Our most spacious room category for a relaxed Ahmedabad stay.',
+    size: 'Approx. 144 sq. ft.',
+    bed: 'King-size bed category',
+    highlights: [
+      'King-size bed category',
+      'Attached Bathroom',
+      'Air Conditioning',
+      'Premium Room Category',
+    ],
+    description:
+      'Representing the hotel’s premium room category, the Platinum AC Room pairs generous approx. 144 sq. ft. proportions with a king-size bed category, attached bathroom, and dependable air conditioning for unhurried comfort.',
+    image: {
+      id: 'room-platinum',
+      src: '/images/room-platinum.jpg',
+      alt: 'Platinum AC Room with king-size bed category at Rudra Royale Hotel Ahmedabad',
+      label: 'Platinum AC Room',
+      recommendedRatio: '4:3 · 1200×900',
+    },
+    secondaryImages: [
+      {
+        id: 'room-platinum-pano',
+        src: '/images/hero.jpg',
+        alt: 'Wide panoramic view of Platinum AC Room showing tufted headboard, glass-enclosed bathroom, and lounge chair',
+        label: 'Wide Suite View',
+        recommendedRatio: '16:9 · 1024×587',
+      },
+      {
+        id: 'room-platinum-desk',
+        src: '/images/room-platinum-desk.jpg',
+        alt: 'Platinum AC Room work desk, seating chair, television, and glass bathroom view',
+        label: 'Work Desk & Lounge',
+        recommendedRatio: '3:2 · 1024×682',
+      },
+      {
+        id: 'gallery-bathroom-1',
+        src: '/images/gallery-bathroom-1.jpg',
+        alt: 'Spacious glass-enclosed shower and vanity inside attached bathroom at Rudra Royale Hotel',
+        label: 'Attached Glass-Shower Bath',
+        recommendedRatio: '3:2 · 1024×680',
+      },
+    ],
+    nightlyRate: 2600,
+    rateNote: '₹2,600 per room per night.',
+  },
+];
+
+export const DINING_HIGHLIGHTS: DiningHighlight[] = [
+  { label: 'Pure Vegetarian Food', detail: 'Freshly prepared vegetarian kitchen' },
+  { label: 'Jain Food Available', detail: 'Dedicated preparation on request' },
+  { label: 'Breakfast, Lunch & Dinner', detail: 'Consistent daily meal service' },
+  { label: 'In-room Dining', detail: 'Convenient meals delivered to your room' },
+];
+
+export const MEAL_TIMINGS: MealTiming[] = [
+  {
+    name: 'Breakfast',
+    hours: '08:00 AM – 10:00 AM',
+    description: 'A comforting vegetarian start before business meetings or city sightseeing.',
+  },
+  {
+    name: 'Lunch',
+    hours: '12:30 PM – 02:30 PM',
+    description: 'Wholesome midday vegetarian meals, with Jain options available on request.',
+  },
+  {
+    name: 'Dinner',
+    hours: '07:30 PM – 10:00 PM',
+    description: 'Relaxed evening dining served fresh to your room via in-room dining service.',
+  },
+];
+
+export const DINING_PHOTOS: HotelImageSlot[] = [
+  {
+    id: 'dining-veg',
+    src: '/images/dining-veg.jpg',
+    alt: 'Freshly cooked paratha and vegetarian curry served at Rudra Royale Hotel Ahmedabad',
+    label: 'Pure Vegetarian Meal',
+    recommendedRatio: '3:4 · Real Guest Photo',
+  },
+  {
+    id: 'dining-jain',
+    src: '/images/dining-jain.jpg',
+    alt: 'Vegetarian curry bowl with fresh cucumber, tomato, and onion salad at Rudra Royale Hotel',
+    label: 'Veg Curry & Fresh Salad',
+    recommendedRatio: '16:9 · Real Guest Photo',
+  },
+  {
+    id: 'dining-inroom',
+    src: '/images/dining-inroom.jpg',
+    alt: 'In-room dining tray with samosa, green chutney, toasted sandwiches, masala tea, and thermos flask',
+    label: 'In-Room Tea & Snacks',
+    recommendedRatio: '16:9 · Real Guest Photo',
+  },
+  {
+    id: 'gallery-dining-1',
+    src: '/images/gallery-dining-1.jpg',
+    alt: 'Full vegetarian thali spread with sabzi, dal, roti, papad, rice, buttermilk, and sweet at Rudra Royale Hotel',
+    label: 'Vegetarian Thali Spread',
+    recommendedRatio: '3:4 · Real Guest Photo',
+  },
+  {
+    id: 'gallery-dining-2',
+    src: '/images/gallery-dining-2.png',
+    alt: 'Breakfast table with paratha, sandwiches, curd, pickle, and tea at Rudra Royale Hotel',
+    label: 'Breakfast & Tea Spread',
+    recommendedRatio: '2:1 · Real Guest Photo',
+  },
+  {
+    id: 'gallery-dining-3',
+    src: '/images/gallery-dining-3.jpg',
+    alt: 'Fresh puri with bhaji/upma and hot tea thermos served at Rudra Royale Hotel',
+    label: 'Puri & Morning Breakfast',
+    recommendedRatio: '9:16 · Real Guest Photo',
+  },
+];
+
+export const AMENITIES: AmenityItem[] = [
+  { id: 'wifi', name: 'Free Wi-Fi', note: 'Complimentary internet access', iconKey: 'wifi' },
+  { id: 'ac', name: 'Air Conditioning', note: 'Climate-controlled rooms', iconKey: 'ac' },
+  { id: 'parking', name: 'Parking', note: 'Convenient parking facility', iconKey: 'parking' },
+  {
+    id: 'desk24',
+    name: '24-Hour Front Desk',
+    note: 'Round-the-clock guest support',
+    iconKey: 'desk24',
+  },
+  {
+    id: 'roomService',
+    name: 'Room Service',
+    note: 'Attentive in-room assistance',
+    iconKey: 'roomService',
+  },
+  {
+    id: 'laundry',
+    name: 'Laundry Service',
+    note: 'Garment care during your stay',
+    iconKey: 'laundry',
+  },
+  {
+    id: 'butler',
+    name: 'Butler Services',
+    note: 'Personalized guest attention',
+    iconKey: 'butler',
+  },
+  {
+    id: 'luggage',
+    name: 'Luggage Assistance',
+    note: 'Arrival & departure support',
+    iconKey: 'luggage',
+  },
+  {
+    id: 'doctor',
+    name: 'Doctor on Call',
+    note: 'Medical assistance when needed',
+    iconKey: 'doctor',
+  },
+  {
+    id: 'geyser',
+    name: 'Geyser / Water Heater',
+    note: 'Hot water in bathrooms',
+    iconKey: 'geyser',
+  },
+  {
+    id: 'workDesk',
+    name: 'Work Desk',
+    note: 'Practical space for business guests',
+    iconKey: 'workDesk',
+  },
+  {
+    id: 'smoke',
+    name: 'Smoke Detector',
+    note: 'Installed for guest safety',
+    iconKey: 'smoke',
+  },
+  {
+    id: 'firstAid',
+    name: 'First Aid Services',
+    note: 'On-premises basic care kit',
+    iconKey: 'firstAid',
+  },
+];
+
+export const GALLERY_CATEGORIES: Array<'All' | GalleryCategory> = [
+  'All',
+  'Rooms',
+  'Food & Dining',
+  'Reception',
+  'Exterior',
+  'Bathrooms',
+  'Common Areas',
+];
+
+/**
+ * Ordered deliberately:
+ * 1. Rooms (12)
+ * 2. Food & Dining (6)
+ * 3. Others: Reception & Lounge (4), Exterior & Parking (2), Bathrooms (5), Common Areas (2)
+ */
+export const GALLERY_ITEMS: GalleryItem[] = [
+  /* ─── 1. ROOMS (12) ─── */
+  {
+    id: 'gal-platinum-pano',
+    category: 'Rooms',
+    title: 'Platinum AC Room — Wide View',
+    caption: 'Tufted headboard, warm cove lighting & glass-enclosed bath',
+    image: {
+      id: 'hero',
+      src: '/images/hero.jpg',
+      alt: 'Wide view of Platinum AC Room at Rudra Royale Hotel Ahmedabad',
+      label: 'Platinum AC Room',
+      recommendedRatio: '16:9',
+    },
+    aspectClass: 'md:col-span-7 aspect-[16/10]',
+  },
+  {
+    id: 'gal-gold-daylight',
+    category: 'Rooms',
+    title: 'Gold AC Room — Daylight View',
+    caption: 'Natural window light, seating nook & warm gold interiors',
+    image: {
+      id: 'room-gold',
+      src: '/images/room-gold.jpg',
+      alt: 'Gold AC Room with bright window and seating corner at Rudra Royale Hotel',
+      label: 'Gold AC Room',
+      recommendedRatio: '4:3',
+    },
+    aspectClass: 'md:col-span-5 aspect-[4/3]',
+  },
+  {
+    id: 'gal-platinum-chairs',
+    category: 'Rooms',
+    title: 'Platinum AC Room — Seating Angle',
+    caption: 'Spacious category with twin accent chairs & split AC',
+    image: {
+      id: 'room-platinum',
+      src: '/images/room-platinum.jpg',
+      alt: 'Platinum AC Room showing bed, accent chairs, and air conditioning',
+      label: 'Platinum AC Room',
+      recommendedRatio: '4:3',
+    },
+    aspectClass: 'md:col-span-6 aspect-[4/3]',
+  },
+  {
+    id: 'gal-platinum-front',
+    category: 'Rooms',
+    title: 'Signature Walnut & Cream Suite',
+    caption: 'Arched tufted headboard, electric kettle & marble flooring',
+    image: {
+      id: 'about-inset',
+      src: '/images/about-main.jpg',
+      alt: 'Front view of dark walnut and cream guest room at Rudra Royale Hotel',
+      label: 'Guest Room Interior',
+      recommendedRatio: '4:3',
+    },
+    aspectClass: 'md:col-span-6 aspect-[4/3]',
+  },
+  {
+    id: 'gal-platinum-desk',
+    category: 'Rooms',
+    title: 'Work Desk & Entertainment Corner',
+    caption: 'Flat-screen TV, kettle tray & comfortable desk chair',
+    image: {
+      id: 'room-platinum-desk',
+      src: '/images/room-platinum-desk.jpg',
+      alt: 'Work desk, TV panel, and mini fridge corner at Rudra Royale Hotel',
+      label: 'Work Desk & TV',
+      recommendedRatio: '4:3',
+    },
+    aspectClass: 'md:col-span-4 aspect-[4/3]',
+  },
+  {
+    id: 'gal-gold-angle',
+    category: 'Rooms',
+    title: 'Gold AC Room — Entry & Bed',
+    caption: 'Backlit textured headboard wall & warm oak finish',
+    image: {
+      id: 'room-gold-angle',
+      src: '/images/room-gold-angle.jpg',
+      alt: 'Gold AC Room interior angle with backlit headboard and entry',
+      label: 'Gold AC Room',
+      recommendedRatio: '4:3',
+    },
+    aspectClass: 'md:col-span-4 aspect-[4/3]',
+  },
+  {
+    id: 'gal-gold-curtains',
+    category: 'Rooms',
+    title: 'Golden Drapes & Quiet Corner',
+    caption: 'Evening privacy with bedside kettle service',
+    image: {
+      id: 'room-gold-curtains',
+      src: '/images/about-inset.jpg',
+      alt: 'Guest room with golden drapes and bedside table at Rudra Royale Hotel',
+      label: 'Evening Ambiance',
+      recommendedRatio: '4:3',
+    },
+    aspectClass: 'md:col-span-4 aspect-[4/3]',
+  },
+  {
+    id: 'gal-silver-main',
+    category: 'Rooms',
+    title: 'Silver AC Room',
+    caption: 'Cozy dark wood panelling, queen bed & split AC',
+    image: {
+      id: 'room-silver',
+      src: '/images/room-silver.jpg',
+      alt: 'Silver AC Room with queen bed and dark wood panelling at Rudra Royale Hotel',
+      label: 'Silver AC Room',
+      recommendedRatio: '4:3',
+    },
+    aspectClass: 'md:col-span-4 aspect-[4/3]',
+  },
+  {
+    id: 'gal-silver-window',
+    category: 'Rooms',
+    title: 'Silver AC Room — Side View',
+    caption: 'Cove ceiling lighting, AC & wall-mounted television',
+    image: {
+      id: 'room-silver-window',
+      src: '/images/room-silver-window.jpg',
+      alt: 'Silver AC Room side perspective showing window and television',
+      label: 'Silver AC Room',
+      recommendedRatio: '4:3',
+    },
+    aspectClass: 'md:col-span-4 aspect-[4/3]',
+  },
+  {
+    id: 'gal-silver-tv',
+    category: 'Rooms',
+    title: 'Silver AC Room — TV Console',
+    caption: 'Clean minimalist storage & bedside bench',
+    image: {
+      id: 'room-silver-tv',
+      src: '/images/room-silver-tv.jpg',
+      alt: 'Television wall panel inside Silver AC Room at Rudra Royale Hotel',
+      label: 'TV Console',
+      recommendedRatio: '4:3',
+    },
+    aspectClass: 'md:col-span-4 aspect-[4/3]',
+  },
+  {
+    id: 'gal-twin-window',
+    category: 'Rooms',
+    title: 'Twin Bed Arrangement',
+    caption: 'Separate single beds, wardrobe, AC & sunlit blind window',
+    image: {
+      id: 'room-twin-window',
+      src: '/images/room-twin-window.jpg',
+      alt: 'Twin beds room with natural light blinds, wardrobe, and split AC at Rudra Royale Hotel',
+      label: 'Twin Bed Room',
+      recommendedRatio: '4:3',
+    },
+    aspectClass: 'md:col-span-6 aspect-[4/3]',
+  },
+  {
+    id: 'gal-twin-angle',
+    category: 'Rooms',
+    title: 'Twin Bed Room — TV View',
+    caption: 'Spacious circulation & warm mustard-gold runners',
+    image: {
+      id: 'room-twin-angle',
+      src: '/images/room-twin-angle.jpg',
+      alt: 'Alternate angle of twin bed guest room with TV console at Rudra Royale Hotel',
+      label: 'Twin Bed Room',
+      recommendedRatio: '4:3',
+    },
+    aspectClass: 'md:col-span-6 aspect-[4/3]',
+  },
+
+  /* ─── 2. FOOD & DINING (6) ─── */
+  {
+    id: 'gal-dining-1',
+    category: 'Food & Dining',
+    title: 'Vegetarian Thali Spread',
+    caption: 'Sabzi, dal, roti, rice, papad, buttermilk & sweet',
+    image: {
+      id: 'gallery-dining-1',
+      src: '/images/gallery-dining-1.jpg',
+      alt: 'Full vegetarian thali spread served at Rudra Royale Hotel',
+      label: 'Vegetarian Thali',
+      recommendedRatio: '3:4',
+    },
+    aspectClass: 'md:col-span-4 aspect-[3/4]',
+  },
+  {
+    id: 'gal-dining-veg',
+    category: 'Food & Dining',
+    title: 'Paratha & Vegetable Curry',
+    caption: 'Warm home-style vegetarian dinner plate',
+    image: {
+      id: 'dining-veg',
+      src: '/images/dining-veg.jpg',
+      alt: 'Paratha and vegetable curry served at Rudra Royale Hotel',
+      label: 'Vegetarian Meal',
+      recommendedRatio: '3:4',
+    },
+    aspectClass: 'md:col-span-4 aspect-[3/4]',
+  },
+  {
+    id: 'gal-dining-puri',
+    category: 'Food & Dining',
+    title: 'Puri & Morning Breakfast',
+    caption: 'Hot puri, savoury bhaji & tea flask service',
+    image: {
+      id: 'gallery-dining-3',
+      src: '/images/gallery-dining-3.jpg',
+      alt: 'Fresh puri with bhaji and hot tea thermos served at Rudra Royale Hotel',
+      label: 'Morning Breakfast',
+      recommendedRatio: '3:4',
+    },
+    aspectClass: 'md:col-span-4 aspect-[3/4]',
+  },
+  {
+    id: 'gal-dining-inroom',
+    category: 'Food & Dining',
+    title: 'In-Room Tea & Snacks Tray',
+    caption: 'Samosa, chutney, sandwiches, chai & flask service',
+    image: {
+      id: 'dining-inroom',
+      src: '/images/dining-inroom.jpg',
+      alt: 'In-room dining tray with samosa, sandwiches, and masala tea',
+      label: 'In-Room Dining',
+      recommendedRatio: '16:9',
+    },
+    aspectClass: 'md:col-span-4 aspect-[16/10]',
+  },
+  {
+    id: 'gal-dining-salad',
+    category: 'Food & Dining',
+    title: 'Veg Curry & Fresh Salad',
+    caption: 'Fresh kachumber salad with hot curry bowl',
+    image: {
+      id: 'dining-jain',
+      src: '/images/dining-jain.jpg',
+      alt: 'Vegetarian curry and fresh salad served at Rudra Royale Hotel',
+      label: 'Curry & Salad',
+      recommendedRatio: '16:9',
+    },
+    aspectClass: 'md:col-span-4 aspect-[16/10]',
+  },
+  {
+    id: 'gal-dining-breakfast',
+    category: 'Food & Dining',
+    title: 'Sandwiches, Paratha & Chai',
+    caption: 'Comforting morning breakfast with curd & pickle',
+    image: {
+      id: 'gallery-dining-2',
+      src: '/images/gallery-dining-2.png',
+      alt: 'Breakfast table with paratha, sandwiches, curd, pickle, and tea at Rudra Royale Hotel',
+      label: 'Breakfast Spread',
+      recommendedRatio: '16:9',
+    },
+    aspectClass: 'md:col-span-4 aspect-[16/10]',
+  },
+
+  /* ─── 3. OTHERS: RECEPTION & LOUNGE, EXTERIOR & PARKING, BATHROOMS, COMMON AREAS ─── */
+  {
+    id: 'gal-reception-lounge',
+    category: 'Reception',
+    title: 'Reception Waiting Lounge',
+    caption: 'Comfortable guest seating sofas, pendant lights & welcome desk',
+    image: {
+      id: 'about-main',
+      src: '/images/gallery-reception-lounge.jpg',
+      alt: 'Waiting lounge with sofas and pendant lights leading to reception desk at Rudra Royale Hotel',
+      label: 'Waiting Lounge',
+      recommendedRatio: '4:3',
+    },
+    aspectClass: 'md:col-span-6 aspect-[4/3]',
+  },
+  {
+    id: 'gal-reception-1',
+    category: 'Reception',
+    title: 'Reception & Welcome Desk',
+    caption: '2nd Floor, Florance — backlit textured wall & marble lobby',
+    image: {
+      id: 'gallery-reception-1',
+      src: '/images/gallery-reception-1.jpg',
+      alt: 'Modern reception desk with chandelier and wave feature wall at Rudra Royale Hotel',
+      label: 'Reception Desk',
+      recommendedRatio: '3:2',
+    },
+    aspectClass: 'md:col-span-6 aspect-[4/3]',
+  },
+  {
+    id: 'gal-reception-2',
+    category: 'Reception',
+    title: 'Lobby & Check-in Perspective',
+    caption: 'Warm wood ceiling accents & hallway entry',
+    image: {
+      id: 'gallery-reception-2',
+      src: '/images/gallery-reception-2.jpg',
+      alt: 'Wide lobby perspective showing reception desk and corridor entrance at Rudra Royale Hotel',
+      label: 'Lobby & Entry',
+      recommendedRatio: '3:2',
+    },
+    aspectClass: 'md:col-span-6 aspect-[4/3]',
+  },
+  {
+    id: 'gal-reception-3',
+    category: 'Reception',
+    title: 'Front Desk — Alternate Angle',
+    caption: '24-hour guest check-in & assistance desk',
+    image: {
+      id: 'gallery-reception-3',
+      src: '/images/gallery-reception-3.jpg',
+      alt: 'Alternate angle of Rudra Royale Hotel air-conditioned reception desk',
+      label: 'Reception View',
+      recommendedRatio: '4:3',
+    },
+    aspectClass: 'md:col-span-6 aspect-[4/3]',
+  },
+  {
+    id: 'gal-exterior',
+    category: 'Exterior',
+    title: 'Rudra Royale Hotel Facade',
+    caption: 'Florance Building, directly above Sharma Hyundai Showroom, Ashram Road',
+    image: {
+      id: 'gallery-exterior-1',
+      src: '/images/gallery-exterior-1.jpg',
+      alt: 'Exterior facade of Rudra Royale Hotel above Sharma Hyundai Showroom on Ashram Road',
+      label: 'Exterior Façade',
+      recommendedRatio: '3:2',
+    },
+    aspectClass: 'md:col-span-6 aspect-[4/3]',
+  },
+  {
+    id: 'gal-exterior-parking',
+    category: 'Exterior',
+    title: 'Building Entrance & Guest Parking',
+    caption: 'Street-level parking bay right outside Florance Building',
+    image: {
+      id: 'gallery-exterior-parking',
+      src: '/images/gallery-exterior-parking.jpg',
+      alt: 'Parking area directly in front of Rudra Royale Hotel and Sharma Hyundai Showroom on Ashram Road',
+      label: 'Exterior & Parking',
+      recommendedRatio: '3:2',
+    },
+    aspectClass: 'md:col-span-6 aspect-[4/3]',
+  },
+  {
+    id: 'gal-common-1',
+    category: 'Common Areas',
+    title: 'Guest Floor Corridor',
+    caption: 'Ornate ceiling cutouts, marble floor & dark wood doors',
+    image: {
+      id: 'gallery-common-1',
+      src: '/images/gallery-common-1.jpg',
+      alt: 'Elegant guest floor hallway leading to Room 207 at Rudra Royale Hotel',
+      label: 'Floor Corridor',
+      recommendedRatio: '4:3',
+    },
+    aspectClass: 'md:col-span-6 aspect-[4/3]',
+  },
+  {
+    id: 'gal-common-2',
+    category: 'Common Areas',
+    title: 'Upper Hallway & Gallery',
+    caption: 'Well-lit circulation space with framed artwork',
+    image: {
+      id: 'gallery-common-2',
+      src: '/images/gallery-common-2.jpg',
+      alt: 'Bright marble corridor with framed artwork at Rudra Royale Hotel',
+      label: 'Hallway',
+      recommendedRatio: '3:2',
+    },
+    aspectClass: 'md:col-span-6 aspect-[4/3]',
+  },
+  {
+    id: 'gal-bathroom-1',
+    category: 'Bathrooms',
+    title: 'Glass-Enclosed Shower & Vanity',
+    caption: 'Modern basin, mirror, vanity mirror & floral tile finish',
+    image: {
+      id: 'gallery-bathroom-1',
+      src: '/images/gallery-bathroom-1.jpg',
+      alt: 'Glass-enclosed bathroom with oval sink and chrome fixtures at Rudra Royale Hotel',
+      label: 'Attached Bathroom',
+      recommendedRatio: '3:2',
+    },
+    aspectClass: 'md:col-span-4 aspect-[4/3]',
+  },
+  {
+    id: 'gal-bathroom-3',
+    category: 'Bathrooms',
+    title: 'Bathroom Vanity & Fresh Linens',
+    caption: 'Square countertop basin, magnifying mirror & towel rack',
+    image: {
+      id: 'gallery-bathroom-3',
+      src: '/images/gallery-bathroom-3.jpg',
+      alt: 'Square basin vanity with crisp white towels at Rudra Royale Hotel',
+      label: 'Bathroom Vanity',
+      recommendedRatio: '4:3',
+    },
+    aspectClass: 'md:col-span-4 aspect-[4/3]',
+  },
+  {
+    id: 'gal-bathroom-2',
+    category: 'Bathrooms',
+    title: 'Compact En-Suite Bathroom',
+    caption: 'Practical mirror shelf & dark wood storage cabinet',
+    image: {
+      id: 'gallery-bathroom-2',
+      src: '/images/gallery-bathroom-2.jpg',
+      alt: 'En-suite bathroom with sink and wood storage cabinet at Rudra Royale Hotel',
+      label: 'En-Suite Bathroom',
+      recommendedRatio: '3:2',
+    },
+    aspectClass: 'md:col-span-4 aspect-[4/3]',
+  },
+  {
+    id: 'gal-bathroom-4',
+    category: 'Bathrooms',
+    title: 'Sanitized Western Bathroom',
+    caption: 'Mixer shower, towel bar & hygiene seal',
+    image: {
+      id: 'gallery-bathroom-4',
+      src: '/images/gallery-bathroom-4.jpg',
+      alt: 'Clean western bathroom with shower mixer and sanitized seat at Rudra Royale Hotel',
+      label: 'Western Bathroom',
+      recommendedRatio: '3:2',
+    },
+    aspectClass: 'md:col-span-6 aspect-[4/3]',
+  },
+  {
+    id: 'gal-bathroom-5',
+    category: 'Bathrooms',
+    title: 'Shower Enclosure & Basin',
+    caption: 'Bright lighting, glass partition & granite vanity',
+    image: {
+      id: 'gallery-bathroom-5',
+      src: '/images/gallery-bathroom-5.jpg',
+      alt: 'Shower curtain partition and oval washbasin at Rudra Royale Hotel',
+      label: 'Shower & Basin',
+      recommendedRatio: '3:2',
+    },
+    aspectClass: 'md:col-span-6 aspect-[4/3]',
+  },
+];
+
+export const RATING_SOURCES: RatingSource[] = [
+  {
+    id: 'makemytrip',
+    sourceName: 'MakeMyTrip Reference',
+    score: '3.9',
+    outOf: '/5',
+    statsLine: '2,872 ratings · 1,078 reviews',
+    note: 'Displayed separately as supplied platform reference data.',
+    platformUrl: '',
+    platformLabel: 'Visit MakeMyTrip Listing',
+  },
+  {
+    id: 'google-reviews',
+    sourceName: 'Google Reviews Summary',
+    score: '3.7',
+    outOf: '/5',
+    statsLine: '964 reviews',
+    note: 'Displayed separately as supplied Google review summary — not combined with other sources.',
+    platformUrl: '',
+    platformLabel: 'View on Google',
+  },
+  {
+    id: 'tripadvisor',
+    sourceName: 'Tripadvisor',
+    score: '3.2',
+    outOf: '/5',
+    statsLine: '17 reviews',
+    note: 'Reviews on other travel sites (supplied reference link).',
+    platformUrl:
+      'https://www.tripadvisor.com/Hotel_Review-g297608-d10915739-r657277105?m=68573&staydates=2027_01_03_2027_01_04&uguests=1_2_0&supdv=desktop&supuc=IN&supul=en',
+    platformLabel: 'Read on Tripadvisor',
+  },
+];
+
+/**
+ * Representative real reviews supplied directly by the user from Google & Tripadvisor.
+ * Balanced across 5-star to 1-star ratings with exact reviewer names, ratings, dates, and links.
+ * Fully editable and deletable inside Admin → Reviews.
+ */
+export const INITIAL_TESTIMONIALS: GuestTestimonial[] = [
+  {
+    id: 'rev-ajay-garg',
+    guestName: 'Ajay Garg',
+    source: 'Google',
+    stayLabel: '2 months ago',
+    rating: 5,
+    subRatings: 'Rooms 5.0 · Service 5.0 · Location 5.0',
+    sourceUrl: 'https://www.google.com/maps/contrib/115186977782903882510?hl=en-GB',
+    quote:
+      'I never fond of staying at high rated hotel. Just for staying but While visiting Rudra Royale Hotel i felt this is something else. Best atmosphere best rooms at reasonable price.',
+  },
+  {
+    id: 'rev-krishnarjun',
+    guestName: 'KRISHNARJUN CHAKRABORTY',
+    source: 'Google',
+    stayLabel: 'a month ago',
+    tripType: 'Business · Friends',
+    rating: 5,
+    subRatings: 'Rooms 5.0 · Service 5.0 · Location 5.0',
+    sourceUrl: 'https://www.google.com/maps/contrib/103813603332533062146?hl=en-GB',
+    quote: 'Wow! Very good of that Royal Ambience',
+  },
+  {
+    id: 'rev-supriya',
+    guestName: 'Supriya Chavan',
+    source: 'Google',
+    stayLabel: '5 months ago',
+    rating: 5,
+    subRatings: 'Rooms 5.0 · Service 5.0 · Location 5.0',
+    sourceUrl: 'https://www.google.com/maps/contrib/104071777860414984314?hl=en-GB',
+    quote:
+      'The food was really awesome and delicious... service was also best..and Atmosphere was just amazing thanks',
+  },
+  {
+    id: 'rev-harsh',
+    guestName: 'Harsh Chaudhary',
+    source: 'Google',
+    stayLabel: '10 months ago',
+    tripType: 'Business · Solo',
+    rating: 5,
+    subRatings: 'Rooms 5.0 · Service 5.0 · Location 5.0',
+    sourceUrl: 'https://www.google.com/maps/contrib/102703807782937952637?hl=en-GB',
+    quote: 'Hotel staff excellent customer service.',
+  },
+  {
+    id: 'rev-mp-holidays',
+    guestName: 'MP Holidays Pvt. Ltd.',
+    source: 'Google',
+    stayLabel: '10 months ago',
+    tripType: 'Business · Solo',
+    rating: 5,
+    subRatings: 'Rooms 5.0 · Service 5.0 · Location 5.0',
+    sourceUrl: 'https://www.google.com/maps/contrib/107290301651861736406?hl=en-GB',
+    quote: 'Hotel location is good and hotel staff excellent service.',
+  },
+  {
+    id: 'rev-jayesh-patel',
+    guestName: 'Jayesh Patel',
+    source: 'Google',
+    stayLabel: '2 years ago',
+    tripType: 'Holiday · Solo',
+    rating: 5,
+    sourceUrl: 'https://www.google.com/maps/contrib/109295714920223431246?hl=en-GB',
+    quote:
+      'Good location, good rooms, bathroom, AC. Food menu - for b/fast, lunch, dinner - with lots of choices.',
+  },
+  {
+    id: 'rev-happysparrow',
+    guestName: 'happysparrow2017',
+    source: 'Tripadvisor',
+    stayLabel: '7 years ago',
+    rating: 5,
+    sourceUrl:
+      'https://www.tripadvisor.com/ShowUserReviews-g297608-d10915739-r656892101?m=68573&staydates=2027_01_03_2027_01_04&uguests=1_2_0&supdv=unknown&supuc=IN&supul=en',
+    quote:
+      'Located very close to the city centre and right on the main road, it is easy to spot the place though finding the way in could be a little challenging if you don\'t pay attention to the signs. The rooms are super clean and cozy.',
+  },
+  {
+    id: 'rev-samarth',
+    guestName: 'samarthsingh606',
+    source: 'Tripadvisor',
+    stayLabel: '8 years ago',
+    rating: 5,
+    sourceUrl:
+      'https://www.tripadvisor.com/ShowUserReviews-g297608-d10915739-r621203684?m=68573&staydates=2027_01_03_2027_01_04&uguests=1_2_0&supdv=unknown&supuc=IN&supul=en',
+    quote:
+      'I highly recommend Rudra royale hotel.i stayed there for two days ,me nd my family enjoyed,actually I got sick ,my wife called to reception.then they arranged doctor in half hour ,I was seriously impressed of there service..food was also good and hygienic ..property is new ..',
+  },
+  {
+    id: 'rev-gaming-rudra',
+    guestName: 'Gaming Rudra',
+    source: 'Google',
+    stayLabel: '3 months ago',
+    rating: 4,
+    subRatings: 'Rooms 4.0 · Service 4.0 · Location 5.0',
+    sourceUrl: 'https://www.google.com/maps/contrib/117147141073540781070?hl=en-GB',
+    quote:
+      "Location wise it's really good. Overall mid easy expected from a 3 star hotel",
+  },
+  {
+    id: 'rev-jayesh-brijlani',
+    guestName: 'Jayesh Brijlani',
+    source: 'Google',
+    stayLabel: 'a year ago',
+    tripType: 'Business · Solo',
+    rating: 4,
+    subRatings: 'Rooms 5.0 · Service 4.0 · Location 5.0',
+    sourceUrl: 'https://www.google.com/maps/contrib/110873980988719782473?hl=en-GB',
+    quote: 'Good and road side... with great hygienic',
+  },
+  {
+    id: 'rev-lokesh',
+    guestName: 'Lokesh Sharma',
+    source: 'Google',
+    stayLabel: 'Edited a year ago',
+    tripType: 'Business · Family',
+    rating: 4,
+    subRatings: 'Rooms 2.0 · Service 1.0 · Location 5.0',
+    sourceUrl: 'https://www.google.com/maps/contrib/108338299500793718469?hl=en-GB',
+    quote:
+      'Rooms are too small. Though it appears clean but there were Cockroaches moving around in rooms, washrooms, even on the bed. The toilets are too small with pillars - projections inside. Overall good but scope to improve a lot.',
+  },
+  {
+    id: 'rev-arunava',
+    guestName: 'Arunava Ghosh',
+    source: 'Google',
+    stayLabel: '3 years ago',
+    tripType: 'Business · Family',
+    rating: 4,
+    subRatings: 'Rooms 4.0 · Service 5.0 · Location 5.0',
+    sourceUrl: 'https://www.google.com/maps/contrib/100917706776427723712?hl=en-GB',
+    quote:
+      'Room was good but a little small. Bathroom fixtures were not that good. No geyser. Rest everything was good. Room service and food was awesome.',
+  },
+  {
+    id: 'rev-ashishm',
+    guestName: 'ashishm784',
+    source: 'Tripadvisor',
+    stayLabel: '7 years ago',
+    rating: 4,
+    sourceUrl:
+      'https://www.tripadvisor.com/ShowUserReviews-g297608-d10915739-r645800032?m=68573&staydates=2027_01_03_2027_01_04&uguests=1_2_0&supdv=unknown&supuc=IN&supul=en',
+    quote:
+      'Hotel is neat and clean with all required facilities. Situated at the middle of Ahmedabad. Most of the important places are nearby.',
+  },
+  {
+    id: 'rev-sandip-biswas',
+    guestName: 'Sandip Biswas NTC',
+    source: 'Google',
+    stayLabel: '5 months ago',
+    tripType: 'Business · Friends',
+    rating: 3,
+    subRatings: 'Rooms 4.0 · Location 5.0',
+    sourceUrl: 'https://www.google.com/maps/contrib/117783316712508402756?hl=en-GB',
+    quote:
+      "I don't strongly recommend this hotel as this is a hotel which is situated in the 2nd floor of a apartment. Though we liked 2 rooms but due to heavy restrictions like smoking, guests are not allowed we left.",
+  },
+  {
+    id: 'rev-tanujroy',
+    guestName: 'tanujroy2018',
+    source: 'Tripadvisor',
+    stayLabel: '7 years ago',
+    rating: 3,
+    sourceUrl:
+      'https://www.tripadvisor.com/ShowUserReviews-g297608-d10915739-r657277105?m=68573&staydates=2027_01_03_2027_01_04&uguests=1_2_0&supdv=unknown&supuc=IN&supul=en',
+    quote:
+      'Its location is central on Ashram Road . About 30 minutes drive from both Ahmedabad Airport & Railway Station. Room is quite spacious but can be cleaner especially the bed linens .',
+  },
+  {
+    id: 'rev-mahalakshmi',
+    guestName: 'K R Mahalakshmi',
+    source: 'Google',
+    stayLabel: '3 years ago',
+    tripType: 'Holiday · Family',
+    rating: 3,
+    subRatings: 'Rooms 3.0 · Service 4.0 · Location 5.0',
+    sourceUrl: 'https://www.google.com/maps/contrib/107097476400411862357?hl=en-GB',
+    quote:
+      'The hotel is in the vicinity of multiple places of interest. Th nearest metro is walkable and the railway station sabarmati ashram is also near by. Would recommend for a tourist looking for a low budget stays.',
+  },
+  {
+    id: 'rev-akash-oganiya',
+    guestName: 'Akash Oganiya',
+    source: 'Google',
+    stayLabel: '8 months ago',
+    rating: 2,
+    subRatings: 'Rooms 2.0 · Service 2.0 · Location 2.0',
+    sourceUrl: 'https://www.google.com/maps/contrib/111284909651263002485?hl=en-GB',
+    quote: 'Good experience but staff was not professional local staff are available',
+  },
+  {
+    id: 'rev-prem-patel',
+    guestName: 'prem patel',
+    source: 'Google',
+    stayLabel: 'a year ago',
+    tripType: 'Holiday · Couple',
+    rating: 2,
+    sourceUrl: 'https://www.google.com/maps/contrib/112444837983134274531?hl=en-GB',
+    quote:
+      'The only best thing is the hotel location metro station is in walking distance 700 meter only room size so small even you have booked bigger room still you felt then small size hygiene is 0 you will find lots of hair in the bed cockroach',
+  },
+  {
+    id: 'rev-sesh-elf',
+    guestName: 'sesh ELF',
+    source: 'Google',
+    stayLabel: 'a month ago',
+    tripType: 'Holiday · Family',
+    rating: 1,
+    sourceUrl: 'https://www.google.com/maps/contrib/117407368487762091009?hl=en-GB',
+    quote:
+      "The rooms look decent from the outside, but it was only after we checked in that we discovered several issues. The worst was the bathroom curtain, which had visible fungal growth on it. The bathroom door also wouldn't close properly from...",
+  },
+  {
+    id: 'rev-deb-kumar',
+    guestName: 'Deb Kumar',
+    source: 'Google',
+    stayLabel: '2 weeks ago',
+    tripType: 'Holiday · Family',
+    rating: 1,
+    subRatings: 'Rooms 1.0 · Service 1.0 · Location 1.0',
+    sourceUrl: 'https://www.google.com/maps/contrib/111298055692838289560?hl=en-GB',
+    quote:
+      'Worst experience in Gujrat the manager was so egoist and rude very bad behaviour worst in Gujrat kindly skip this hotel and don’t visit',
+  },
+];
+
+export const NEARBY_LANDMARKS: NearbyLandmark[] = [
+  {
+    name: 'Sabarmati Riverfront',
+    category: 'Waterfront Promenade',
+    distance: '~0.8 – 1.0 km',
+    driveNote: 'Approx. road distance',
+  },
+  {
+    name: 'Sidi Saiyyed Mosque',
+    category: 'Heritage Landmark',
+    distance: '~1.6 – 2.0 km',
+    driveNote: 'Approx. road distance',
+  },
+  {
+    name: 'Law Garden',
+    category: 'Park & Night Market',
+    distance: '~2.0 – 2.5 km',
+    driveNote: 'Approx. road distance',
+  },
+  {
+    name: 'Sabarmati Ashram',
+    category: 'Historical Site',
+    distance: '~3.0 – 4.0 km',
+    driveNote: 'Approx. road distance',
+  },
+  {
+    name: 'Ahmedabad Railway Station (Kalupur)',
+    category: 'Rail Transit Hub',
+    distance: '~5.0 – 5.5 km',
+    driveNote: 'Approx. road distance',
+  },
+  {
+    name: 'Kankaria Lake',
+    category: 'Lakefront Recreation',
+    distance: '~6.5 – 7.5 km',
+    driveNote: 'Approx. road distance',
+  },
+  {
+    name: 'Sardar Vallabhbhai Patel Int’l Airport',
+    category: 'Airport (AMD)',
+    distance: '~9.0 – 10.0 km',
+    driveNote: 'Approx. road distance',
+  },
+];
+
+/**
+ * Add only verified official social media profile URLs here and set verified: true.
+ * Unverified or empty entries are never rendered in the footer.
+ */
+export const SOCIAL_LINKS: SocialLink[] = [
+  { id: 'instagram', label: 'Instagram', url: '', verified: false },
+  { id: 'facebook', label: 'Facebook', url: '', verified: false },
+];

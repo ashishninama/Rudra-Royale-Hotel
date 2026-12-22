@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  body {
+    background-color: #f8f5ef;
+    color: #171717;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: 'Playfair Display', Georgia, Cambria, serif;
+  }
+}
+
+/* Subtle editorial motion */
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes gentleZoom {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.animate-hero-reveal {
+  animation: heroReveal 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-hero-reveal-delay-1 {
+  opacity: 0;
+  animation: heroReveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.16s forwards;
+}
+
+.animate-hero-reveal-delay-2 {
+  opacity: 0;
+  animation: heroReveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-gentle-zoom {
+  animation: gentleZoom 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle reveal on scroll helper */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Architectural paper grid pattern for awaiting authentic hotel photography */
+.editorial-draft-light {
+  background-color: #ebe3d6;
+  background-image:
+    linear-gradient(to right, rgba(23, 23, 23, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 23, 23, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.editorial-draft-dark {
+  background-color: #1c1b19;
+  background-image:
+    linear-gradient(to right, rgba(197, 161, 90, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(197, 161, 90, 0.065) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.editorial-draft-beige {
+  background-color: #e3d9c9;
+  background-image:
+    linear-gradient(135deg, rgba(197, 161, 90, 0.06) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(197, 161, 90, 0.06) 25%, transparent 25%);
+  background-size: 56px 56px;
+}
+
+/* Fine scrollbar polish */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f3eee4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cfc4b1;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a15a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-reveal,
+  .animate-hero-reveal-delay-1,
+  .animate-hero-reveal-delay-2,
+  .animate-fade-in,
+  .animate-gentle-zoom,
+  .reveal-section {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
